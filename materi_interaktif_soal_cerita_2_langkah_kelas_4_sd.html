@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal Cerita 2 Langkah & Clue - Kelas 4 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .clue-badge {
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            border-bottom: 2px solid #eab308;
+        }
+        .clue-badge-2 {
+            background-color: #bae6fd;
+            color: #075985;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            border-bottom: 2px solid #0ea5e9;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Tab -->
+    <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-20">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Soal Cerita 2 Langkah & Clue</h1>
+                <p class="text-indigo-100 text-sm font-medium">Matematika Kelas 4 SD</p>
+            </div>
+            <div class="text-xs sm:text-sm bg-indigo-700/80 px-3.5 py-1.5 rounded-full w-fit font-semibold" id="progress-badge">
+                Bagian 1 dari 5
+            </div>
+        </div>
+        
+        <!-- Tab Navigasi -->
+        <nav class="bg-indigo-700/50 border-t border-indigo-500/50 overflow-x-auto">
+            <div class="max-w-4xl mx-auto px-2 flex space-x-1 sm:space-x-2 py-2 min-w-max">
+                <button onclick="showSection(0)" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm" data-index="0">1. Tujuan</button>
+                <button onclick="showSection(1)" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-600" data-index="1">2. Warm-Up</button>
+                <button onclick="showSection(2)" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-600" data-index="2">3. Penerapan</button>
+                <button onclick="showSection(3)" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-600" data-index="3">4. Materi & Contoh</button>
+                <button onclick="showSection(4)" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-600" data-index="4">5. Latihan Terbimbing</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- BAGIAN 1: TUJUAN -->
+        <section id="section-0" class="content-section fade-in bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xl">1</div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Tujuan Pembelajaran</h2>
+            </div>
+            
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <span class="text-emerald-500 font-bold text-2xl leading-none">✓</span>
+                    <span class="text-slate-800 font-medium text-base sm:text-lg">Menentukan urutan <strong>2 langkah operasi hitung</strong> dari kata kunci (<em>clue</em>) pada soal cerita.</span>
+                </li>
+                <li class="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <span class="text-emerald-500 font-bold text-2xl leading-none">✓</span>
+                    <div class="text-slate-800 font-medium text-base sm:text-lg w-full">
+                        Menyelesaikan soal cerita 2 langkah dengan cakupan:
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 text-sm sm:text-base">
+                            <div class="bg-blue-50 text-blue-800 p-3 rounded-xl font-bold text-center border border-blue-200">Penjumlahan & Pengurangan<br><span class="text-xs font-semibold text-blue-600">hingga 10.000</span></div>
+                            <div class="bg-amber-50 text-amber-800 p-3 rounded-xl font-bold text-center border border-amber-200">Perkalian<br><span class="text-xs font-semibold text-amber-600">Ratusan×Satuan & Puluhan×Puluhan</span></div>
+                            <div class="bg-rose-50 text-rose-800 p-3 rounded-xl font-bold text-center border border-rose-200">Pembagian<br><span class="text-xs font-semibold text-rose-600">hingga Ratusan÷Satuan</span></div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- BAGIAN 2: WARM-UP -->
+        <section id="section-1" class="content-section hidden fade-in bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl">2</div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Warm-Up: Pembagian Cepat</h2>
+                </div>
+                <span class="text-sm font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">4 Soal</span>
+            </div>
+            <p class="text-base text-slate-500 mb-6">Jawab pembagian puluhan dan ratusan dengan satuan di bawah ini.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="warmup-container">
+                <!-- Di-generate oleh JS -->
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <button onclick="checkWarmup()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition-all text-base">
+                    Cek Jawaban
+                </button>
+                <div id="warmup-score" class="text-lg font-extrabold text-slate-700"></div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: PENERAPAN NYATA -->
+        <section id="section-2" class="content-section hidden fade-in bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xl">3</div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Penerapan Nyata 2 Langkah</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
+                    <div class="text-3xl mb-2">🛒</div>
+                    <h3 class="font-bold text-lg text-blue-900 mb-1">Belanja & Kembalian</h3>
+                    <p class="text-base text-blue-800">Hitung <strong>total</strong> harga barang (<strong>+</strong>), lalu hitung <strong>sisa uang</strong> (<strong>−</strong>).</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+                    <div class="text-3xl mb-2">📦</div>
+                    <h3 class="font-bold text-lg text-amber-900 mb-1">Bongkar Muat & Berbagi</h3>
+                    <p class="text-base text-amber-800">Hitung <strong>total isi kardus</strong> (<strong>×</strong>), lalu <strong>bagikan sama rata</strong> (<strong>÷</strong>).</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200">
+                    <div class="text-3xl mb-2">🍎</div>
+                    <h3 class="font-bold text-lg text-rose-900 mb-1">Panen & Terjual</h3>
+                    <p class="text-base text-rose-800">Gabungkan hasil <strong>panen 2 kali</strong> (<strong>+</strong>), lalu kurangi yang <strong>terjual</strong> (<strong>−</strong>).</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-teal-50 border border-teal-200">
+                    <div class="text-3xl mb-2">🎁</div>
+                    <h3 class="font-bold text-lg text-teal-900 mb-1">Hadiah & Pengemasan</h3>
+                    <p class="text-base text-teal-800">Kurangi barang yang <strong>rusak</strong> (<strong>−</strong>), lalu <strong>kemas sama banyak</strong> (<strong>÷</strong>).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 4: MATERI LENGKAP & CONTOH SOAL -->
+        <section id="section-3" class="content-section hidden fade-in bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xl">4</div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Materi Lengkap & Contoh Soal</h2>
+            </div>
+
+            <!-- Tabel Clue -->
+            <div class="overflow-x-auto mb-6 rounded-xl border border-slate-200">
+                <table class="w-full text-base text-left">
+                    <thead class="bg-slate-100 text-slate-800 font-bold">
+                        <tr>
+                            <th class="px-4 py-3">Operasi</th>
+                            <th class="px-4 py-3">Kata Kunci (Clue)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr class="bg-blue-50/40">
+                            <td class="px-4 py-3 font-bold text-blue-700">Penjumlahan (+)</td>
+                            <td class="px-4 py-3">jumlah, total, seluruhnya, digabung, ditambah, membeli lagi</td>
+                        </tr>
+                        <tr class="bg-orange-50/40">
+                            <td class="px-4 py-3 font-bold text-orange-700">Pengurangan (−)</td>
+                            <td class="px-4 py-3">sisa, selisih, terjual, rusak, berkurang, diberikan kepada</td>
+                        </tr>
+                        <tr class="bg-amber-50/40">
+                            <td class="px-4 py-3 font-bold text-amber-700">Perkalian (×)</td>
+                            <td class="px-4 py-3">setiap ... berisi, masing-masing ada, kali lipat</td>
+                        </tr>
+                        <tr class="bg-rose-50/40">
+                            <td class="px-4 py-3 font-bold text-rose-700">Pembagian (÷)</td>
+                            <td class="px-4 py-3">dibagi sama banyak, dikemas sama rata, isi tiap wadah</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Aturan 2 Langkah -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 mb-8 text-base text-indigo-950 font-semibold flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+                <span class="bg-white px-3 py-1.5 rounded-lg border border-indigo-200">Langkah 1: Cari Clue Awal (<span class="clue-badge">Kuning</span>)</span>
+                <span class="text-xl font-extrabold text-indigo-500">→</span>
+                <span class="bg-white px-3 py-1.5 rounded-lg border border-indigo-200">Langkah 2: Cari Clue Akhir (<span class="clue-badge-2">Biru</span>)</span>
+            </div>
+
+            <!-- Contoh Soal 2 Langkah -->
+            <div class="space-y-5">
+                <!-- Contoh 1: (+) dan (-) hingga 10.000 -->
+                <div class="p-5 rounded-2xl border border-blue-200 bg-blue-50/50">
+                    <div class="text-sm font-bold text-blue-700 uppercase mb-2">Contoh 1: Penjumlahan (+) & Pengurangan (−) hingga 10.000</div>
+                    <p class="text-base sm:text-lg text-slate-900 mb-3 leading-relaxed">
+                        Toko memiliki 4.250 kg beras. Pagi hari datang lagi 2.350 kg beras (<span class="clue-badge">datang lagi</span>). Sore harinya sebanyak 3.100 kg <span class="clue-badge-2">terjual</span>. Berapa sisa beras sekarang?
+                    </p>
+                    <div class="bg-white p-4 rounded-xl text-base border border-blue-100 space-y-1.5">
+                        <div><strong>Langkah 1 (+):</strong> 4.250 + 2.350 = <strong>6.600 kg</strong></div>
+                        <div><strong>Langkah 2 (−):</strong> 6.600 − 3.100 = <strong>3.500 kg</strong></div>
+                    </div>
+                </div>
+
+                <!-- Contoh 2: (×) ratusan×satuan dan (+) -->
+                <div class="p-5 rounded-2xl border border-amber-200 bg-amber-50/50">
+                    <div class="text-sm font-bold text-amber-700 uppercase mb-2">Contoh 2: Perkalian (Ratusan × Satuan) & Penjumlahan (+)</div>
+                    <p class="text-base sm:text-lg text-slate-900 mb-3 leading-relaxed">
+                        Ayah membeli 4 kotak kue. <span class="clue-badge">Setiap kotak berisi</span> 125 kue. Di rumah sudah ada 250 kue. Berapa <span class="clue-badge-2">jumlah seluruh</span> kue?
+                    </p>
+                    <div class="bg-white p-4 rounded-xl text-base border border-amber-100 space-y-1.5">
+                        <div><strong>Langkah 1 (×):</strong> 125 × 4 = <strong>500 kue</strong></div>
+                        <div><strong>Langkah 2 (+):</strong> 500 + 250 = <strong>750 kue</strong></div>
+                    </div>
+                </div>
+
+                <!-- Contoh 3: (×) puluhan×puluhan dan (÷) ratusan÷satuan -->
+                <div class="p-5 rounded-2xl border border-rose-200 bg-rose-50/50">
+                    <div class="text-sm font-bold text-rose-700 uppercase mb-2">Contoh 3: Perkalian (Puluhan × Puluhan) & Pembagian (Ratusan ÷ Satuan)</div>
+                    <p class="text-base sm:text-lg text-slate-900 mb-3 leading-relaxed">
+                        Panitia menyiapkan 15 baris kursi. <span class="clue-badge">Masing-masing baris ada</span> 12 kursi. Kursi tersebut <span class="clue-badge-2">dibagi sama banyak</span> ke dalam 5 ruangan. Berapa kursi tiap ruangan?
+                    </p>
+                    <div class="bg-white p-4 rounded-xl text-base border border-rose-100 space-y-1.5">
+                        <div><strong>Langkah 1 (×):</strong> 15 × 12 = <strong>180 kursi</strong></div>
+                        <div><strong>Langkah 2 (÷):</strong> 180 ÷ 5 = <strong>36 kursi</strong></div>
+                    </div>
+                </div>
+
+                <!-- Contoh 4: (-) dan (÷) ratusan÷satuan -->
+                <div class="p-5 rounded-2xl border border-teal-200 bg-teal-50/50">
+                    <div class="text-sm font-bold text-teal-700 uppercase mb-2">Contoh 4: Pengurangan (−) & Pembagian (Ratusan ÷ Satuan)</div>
+                    <p class="text-base sm:text-lg text-slate-900 mb-3 leading-relaxed">
+                        Petani memanen 280 jeruk. Sebanyak 40 jeruk <span class="clue-badge">busuk</span>. Sisanya <span class="clue-badge-2">dimasukkan sama rata</span> ke 4 keranjang. Berapa isi tiap keranjang?
+                    </p>
+                    <div class="bg-white p-4 rounded-xl text-base border border-teal-100 space-y-1.5">
+                        <div><strong>Langkah 1 (−):</strong> 280 − 40 = <strong>240 jeruk</strong></div>
+                        <div><strong>Langkah 2 (÷):</strong> 240 ÷ 4 = <strong>60 jeruk</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 5: LATIHAN SOAL TERBIMBING -->
+        <section id="section-4" class="content-section hidden fade-in bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center font-bold text-xl">5</div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Latihan Soal Terbimbing (2 Langkah)</h2>
+                </div>
+                <span class="text-sm font-bold bg-teal-100 text-teal-800 px-3.5 py-1 rounded-full" id="guided-counter">Soal 1 / 4</span>
+            </div>
+            <p class="text-base text-slate-500 mb-6">Ikuti urutan: <strong>Operasi Langkah 1</strong> → <strong>Operasi Langkah 2</strong> → <strong>Isi Jawaban Akhir</strong>.</p>
+
+            <div id="guided-container" class="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200">
+                <!-- Di-generate oleh JS -->
+            </div>
+
+            <div class="mt-6 flex items-center justify-between">
+                <button id="prev-guided" onclick="changeGuided(-1)" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-base disabled:opacity-40" disabled>← Sebelumnya</button>
+                <button id="next-guided" onclick="changeGuided(1)" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-base">Berikutnya →</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navigasi Bawah -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 mt-auto">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <button id="btn-prev-section" onclick="navigateSection(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 disabled:opacity-40" disabled>
+                ← Bagian Sebelumnya
+            </button>
+            <button id="btn-next-section" onclick="navigateSection(1)" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700">
+                Bagian Selanjutnya →
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigasi Bagian ---
+        let currentSection = 0;
+        const totalSections = 5;
+
+        function showSection(index) {
+            currentSection = index;
+            document.querySelectorAll('.content-section').forEach((sec, i) => {
+                sec.classList.toggle('hidden', i !== index);
+            });
+            document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm';
+                } else {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-600';
+                }
+            });
+            document.getElementById('progress-badge').textContent = `Bagian ${index + 1} dari ${totalSections}`;
+            document.getElementById('btn-prev-section').disabled = index === 0;
+            document.getElementById('btn-next-section').disabled = index === totalSections - 1;
+            document.getElementById('btn-next-section').textContent = index === totalSections - 1 ? 'Selesai ✓' : 'Bagian Selanjutnya →';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateSection(delta) {
+            const target = currentSection + delta;
+            if (target >= 0 && target < totalSections) showSection(target);
+        }
+
+        // --- Warm-Up: 4 Soal Pembagian Puluhan & Ratusan dengan Satuan ---
+        const warmupQuestions = [
+            { q: "72 ÷ 3", ans: 24 },
+            { q: "96 ÷ 4", ans: 24 },
+            { q: "135 ÷ 5", ans: 27 },
+            { q: "324 ÷ 6", ans: 54 }
+        ];
+
+        function renderWarmup() {
+            const container = document.getElementById('warmup-container');
+            container.innerHTML = warmupQuestions.map((item, idx) => `
+                <div class="p-4 sm:p-5 rounded-xl border-2 border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-base flex items-center justify-center shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span class="font-extrabold text-2xl text-slate-900 tracking-wide">${item.q} =</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="warmup-input-${idx}" placeholder="?" class="w-20 sm:w-24 px-3 py-2 text-center text-xl font-bold border-2 border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <span id="warmup-status-${idx}" class="text-2xl w-7 text-center"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkWarmup() {
+            let correct = 0;
+            warmupQuestions.forEach((item, idx) => {
+                const inputEl = document.getElementById(`warmup-input-${idx}`);
+                const statusEl = document.getElementById(`warmup-status-${idx}`);
+                const val = parseInt(inputEl.value, 10);
+                if (val === item.ans) {
+                    correct++;
+                    statusEl.textContent = "✅";
+                    inputEl.classList.add("border-emerald-500", "bg-emerald-50");
+                    inputEl.classList.remove("border-rose-500", "bg-rose-50");
+                } else {
+                    statusEl.textContent = "❌";
+                    inputEl.classList.add("border-rose-500", "bg-rose-50");
+                    inputEl.classList.remove("border-emerald-500", "bg-emerald-50");
+                }
+            });
+            document.getElementById('warmup-score').textContent = `Benar: ${correct} / ${warmupQuestions.length}`;
+        }
+
+        // --- Latihan Soal Terbimbing 2 Langkah ---
+        const guidedQuestions = [
+            {
+                story: "Perpustakaan memiliki 3.450 buku cerita dan 2.150 buku pelajaran. Sebanyak 1.200 buku sedang dipinjam siswa. Berapa sisa buku di perpustakaan?",
+                op1Hint: "Clue 1: dan (digabung)",
+                op1Correct: "+",
+                op2Hint: "Clue 2: dipinjam / sisa",
+                op2Correct: "−",
+                mathHint: "(3.450 + 2.150) − 1.200",
+                answer: 4400,
+                unit: "buku"
+            },
+            {
+                story: "Ibu membeli 3 kardus biskuit. Setiap kardus berisi 110 bungkus. Di rumah masih ada 170 bungkus. Berapa jumlah seluruh biskuit Ibu?",
+                op1Hint: "Clue 1: Setiap kardus berisi",
+                op1Correct: "×",
+                op2Hint: "Clue 2: masih ada / jumlah seluruh",
+                op2Correct: "+",
+                mathHint: "(110 × 3) + 170",
+                answer: 500,
+                unit: "bungkus"
+            },
+            {
+                story: "Di gudang ada 16 rak. Masing-masing rak berisi 15 kotak susu. Semua kotak dibagikan sama banyak kepada 6 panti asuhan. Berapa kotak tiap panti?",
+                op1Hint: "Clue 1: Masing-masing rak berisi",
+                op1Correct: "×",
+                op2Hint: "Clue 2: dibagikan sama banyak",
+                op2Correct: "÷",
+                mathHint: "(16 × 15) ÷ 6",
+                answer: 40,
+                unit: "kotak"
+            },
+            {
+                story: "Pak Rudi memanen 265 mangga. Sebanyak 25 mangga diberikan kepada tetangga. Sisanya dikemas sama rata ke dalam 4 keranjang. Berapa mangga tiap keranjang?",
+                op1Hint: "Clue 1: diberikan kepada tetangga",
+                op1Correct: "−",
+                op2Hint: "Clue 2: dikemas sama rata",
+                op2Correct: "÷",
+                mathHint: "(265 − 25) ÷ 4",
+                answer: 60,
+                unit: "mangga"
+            }
+        ];
+
+        let currentGuided = 0;
+        const ops = ["+", "−", "×", "÷"];
+
+        function renderGuided() {
+            const q = guidedQuestions[currentGuided];
+            document.getElementById('guided-counter').textContent = `Soal ${currentGuided + 1} / ${guidedQuestions.length}`;
+            document.getElementById('prev-guided').disabled = currentGuided === 0;
+            document.getElementById('next-guided').disabled = currentGuided === guidedQuestions.length - 1;
+
+            document.getElementById('guided-container').innerHTML = `
+                <p class="text-lg sm:text-xl font-semibold text-slate-900 bg-white p-5 rounded-xl border border-slate-200 mb-6 leading-relaxed">
+                    "${q.story}"
+                </p>
+
+                <div class="space-y-4">
+                    <!-- Langkah 1 -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <div class="text-base font-bold text-slate-800 mb-2">Langkah 1: Pilih Operasi (<span class="text-amber-700">${q.op1Hint}</span>)</div>
+                        <div class="flex flex-wrap gap-2">
+                            ${ops.map(op => `
+                                <button onclick="checkGuidedOp(1, this, '${op}')" class="w-14 h-12 text-2xl font-bold rounded-lg border-2 border-slate-300 hover:bg-slate-100 transition-all">
+                                    ${op}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="op1-feedback" class="text-sm font-bold mt-2"></div>
+                    </div>
+
+                    <!-- Langkah 2 -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <div class="text-base font-bold text-slate-800 mb-2">Langkah 2: Pilih Operasi (<span class="text-sky-700">${q.op2Hint}</span>)</div>
+                        <div class="flex flex-wrap gap-2">
+                            ${ops.map(op => `
+                                <button onclick="checkGuidedOp(2, this, '${op}')" class="w-14 h-12 text-2xl font-bold rounded-lg border-2 border-slate-300 hover:bg-slate-100 transition-all">
+                                    ${op}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="op2-feedback" class="text-sm font-bold mt-2"></div>
+                    </div>
+
+                    <!-- Langkah 3 -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200">
+                        <div class="text-base font-bold text-slate-800 mb-2">Langkah 3: Hitung (<span class="text-indigo-600">${q.mathHint}</span>)</div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <input type="number" id="guided-ans-input" placeholder="?" class="w-32 px-3 py-2 text-xl font-bold border-2 border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span class="text-base font-bold text-slate-600">${q.unit}</span>
+                            <button onclick="checkGuidedAns()" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-base font-bold rounded-lg">
+                                Cek
+                            </button>
+                        </div>
+                        <div id="ans-feedback" class="text-sm font-bold mt-2"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkGuidedOp(step, btn, selected) {
+            const q = guidedQuestions[currentGuided];
+            const correctOp = step === 1 ? q.op1Correct : q.op2Correct;
+            const fb = document.getElementById(`op${step}-feedback`);
+            if (selected === correctOp) {
+                fb.textContent = "✅ Benar!";
+                fb.className = "text-sm font-bold mt-2 text-emerald-600";
+                btn.className = "w-14 h-12 text-2xl font-bold rounded-lg border-2 border-emerald-500 bg-emerald-50 text-emerald-700";
+            } else {
+                fb.textContent = "❌ Kurang tepat, cek kata kuncinya.";
+                fb.className = "text-sm font-bold mt-2 text-rose-600";
+            }
+        }
+
+        function checkGuidedAns() {
+            const q = guidedQuestions[currentGuided];
+            const val = parseInt(document.getElementById('guided-ans-input').value, 10);
+            const fb = document.getElementById('ans-feedback');
+            if (val === q.answer) {
+                fb.textContent = `🎉 Hebat! Jawaban benar: ${q.answer.toLocaleString('id-ID')} ${q.unit}.`;
+                fb.className = "text-sm font-bold mt-2 text-emerald-600";
+            } else {
+                fb.textContent = `❌ Belum tepat. Hitung kembali ${q.mathHint}.`;
+                fb.className = "text-sm font-bold mt-2 text-rose-600";
+            }
+        }
+
+        function changeGuided(delta) {
+            const next = currentGuided + delta;
+            if (next >= 0 && next < guidedQuestions.length) {
+                currentGuided = next;
+                renderGuided();
+            }
+        }
+
+        window.onload = function () {
+            renderWarmup();
+            renderGuided();
+        };
+    </script>
+</body>
+</html>
