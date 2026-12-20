@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 30 Soal Cerita 2 Langkah - Kelas 4 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .clue-badge {
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            border-bottom: 2px solid #eab308;
+        }
+        .clue-badge-2 {
+            background-color: #bae6fd;
+            color: #075985;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            border-bottom: 2px solid #0ea5e9;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header (Tema selaras materi: indigo-600) -->
+    <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight">Quiz Soal Cerita 2 Langkah</h1>
+                <p class="text-indigo-100 text-xs sm:text-sm font-medium">Matematika Kelas 4 SD • 30 Soal • Penyimpanan Otomatis</p>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden md:flex items-center gap-1.5 bg-emerald-500/25 border border-emerald-200/40 px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-50">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                    <span>Tersimpan Otomatis</span>
+                </div>
+                <div class="bg-indigo-700/80 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                    <span id="header-score">Skor: 0 / 30</span>
+                </div>
+                <button onclick="openResetModal()" class="bg-rose-500 hover:bg-rose-600 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all">
+                    Reset
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full bg-indigo-800/50 h-2 flex">
+            <div id="bar-correct" class="bg-emerald-400 h-2 transition-all duration-300" style="width: 0%;"></div>
+            <div id="bar-wrong" class="bg-rose-400 h-2 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kolom Kiri: Area Soal -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+            <div id="quiz-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 fade-in">
+                <!-- Baris Atas Kartu -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100">
+                    <span id="q-number-badge" class="bg-indigo-600 text-white font-extrabold text-sm sm:text-base px-3.5 py-1.5 rounded-xl">
+                        Soal 1
+                    </span>
+                    <span id="q-status-label" class="text-xs sm:text-sm font-bold text-slate-400">
+                        Belum dijawab
+                    </span>
+                </div>
+
+                <!-- Teks Soal -->
+                <p id="q-text" class="text-lg sm:text-xl font-semibold text-slate-900 leading-relaxed mb-6">
+                    Memuat soal...
+                </p>
+
+                <!-- Pilihan Ganda -->
+                <div id="options-container" class="space-y-3"></div>
+
+                <!-- Umpan Balik Langsung -->
+                <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 text-sm sm:text-base space-y-2">
+                    <div id="feedback-title" class="font-extrabold text-base sm:text-lg"></div>
+                    <div id="feedback-steps" class="bg-white/80 p-3.5 rounded-xl border border-slate-200 space-y-1.5 text-slate-800"></div>
+                </div>
+            </div>
+
+            <!-- Tombol Navigasi Bawah -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button id="btn-prev" onclick="navigateQuestion(-1)" class="px-5 py-3 bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-xl border border-slate-300 shadow-sm transition-all disabled:opacity-40 text-sm sm:text-base">
+                    ← Sebelumnya
+                </button>
+                <button onclick="openSummaryModal()" class="px-5 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl shadow-sm transition-all text-sm sm:text-base">
+                    Lihat Hasil
+                </button>
+                <button id="btn-next" onclick="navigateQuestion(1)" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition-all disabled:opacity-40 text-sm sm:text-base">
+                    Berikutnya →
+                </button>
+            </div>
+        </div>
+
+        <!-- Kolom Kanan: Panel Navigasi 1–30 -->
+        <aside class="lg:col-span-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-24 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-extrabold text-slate-900 text-base sm:text-lg">Navigasi Soal</h2>
+                    <span id="answered-count" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg">0 / 30 Terjawab</span>
+                </div>
+
+                <!-- Grid 30 Nomor -->
+                <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto custom-scroll p-0.5"></div>
+
+                <!-- Legenda -->
+                <div class="border-t border-slate-100 pt-3 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-600">
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-emerald-500 inline-block"></span> Benar (<span id="count-correct">0</span>)
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-rose-500 inline-block"></span> Salah (<span id="count-wrong">0</span>)
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-slate-100 border border-slate-300 inline-block"></span> Belum (<span id="count-empty">30</span>)
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md border-2 border-indigo-600 inline-block"></span> Aktif
+                    </div>
+                </div>
+
+                <button id="btn-jump" onclick="jumpToUnanswered()" class="w-full py-2.5 px-4 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl text-xs transition-all">
+                    ⚡ Lompat ke Soal Belum Dijawab
+                </button>
+
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-center gap-2">
+                    <span>💾</span>
+                    <span>Jawaban otomatis tersimpan. Aman jika jaringan putus atau ter-reload.</span>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Modal Ringkasan Hasil -->
+    <div id="summary-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 sm:p-8 text-center fade-in">
+            <div class="text-5xl mb-3" id="summary-emoji">🎉</div>
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Ringkasan Quiz</h2>
+            <p class="text-slate-500 text-sm mb-5">Soal Cerita 2 Langkah (30 Soal)</p>
+
+            <div class="grid grid-cols-3 gap-3 mb-5">
+                <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+                    <div class="text-2xl font-extrabold text-emerald-600" id="sum-correct">0</div>
+                    <div class="text-xs font-bold text-emerald-800">Benar</div>
+                </div>
+                <div class="bg-rose-50 p-3 rounded-xl border border-rose-100">
+                    <div class="text-2xl font-extrabold text-rose-600" id="sum-wrong">0</div>
+                    <div class="text-xs font-bold text-rose-800">Salah</div>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="text-2xl font-extrabold text-slate-700" id="sum-empty">30</div>
+                    <div class="text-xs font-bold text-slate-600">Kosong</div>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 mb-6">
+                <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Nilai Akhir</div>
+                <div class="text-4xl font-extrabold text-indigo-700" id="sum-grade">0</div>
+                <p id="sum-msg" class="text-xs text-indigo-900 mt-1 font-medium"></p>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closeSummaryModal()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl transition-all">
+                    Tutup
+                </button>
+                <button onclick="closeSummaryModal(); openResetModal();" class="flex-1 py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl transition-all">
+                    Ulangi Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Reset -->
+    <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center fade-in">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">Reset Semua Jawaban?</h3>
+            <p class="text-sm text-slate-500 mb-6">Seluruh progres dari 30 soal akan dihapus dan dimulai kembali dari nomor 1.</p>
+            <div class="flex gap-3">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl">
+                    Batal
+                </button>
+                <button onclick="confirmReset()" class="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl">
+                    Ya, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 30 Soal Cerita 2 Langkah Baru (berbeda dari materi & latihan terbimbing)
+        // Distribusi kunci jawaban seimbang & acak: A(0)=8, B(1)=7, C(2)=8, D(3)=7
+        const questions = [
+            // 1 (C)
+            {
+                q: "Gudang memiliki 2.400 kg gula. Pagi hari datang lagi 1.850 kg gula. Siang harinya sebanyak 1.650 kg dikirim ke toko. Berapa sisa gula di gudang?",
+                options: ["2.400 kg", "2.500 kg", "2.600 kg", "2.700 kg"],
+                correct: 2,
+                step1: "<span class='clue-badge'>datang lagi (+)</span> → 2.400 + 1.850 = <strong>4.250 kg</strong>",
+                step2: "<span class='clue-badge-2'>dikirim / sisa (−)</span> → 4.250 − 1.650 = <strong>2.600 kg</strong>"
+            },
+            // 2 (A)
+            {
+                q: "Pak Hendra membeli 5 kardus air mineral. Setiap kardus berisi 120 botol. Di rumah sudah ada 150 botol. Berapa jumlah seluruh botol air mineral?",
+                options: ["750 botol", "650 botol", "700 botol", "850 botol"],
+                correct: 0,
+                step1: "<span class='clue-badge'>Setiap kardus berisi (×)</span> → 120 × 5 = <strong>600 botol</strong>",
+                step2: "<span class='clue-badge-2'>sudah ada / jumlah seluruh (+)</span> → 600 + 150 = <strong>750 botol</strong>"
+            },
+            // 3 (D)
+            {
+                q: "Toko roti membuat 320 donat. Sebanyak 40 donat sudah terjual. Sisanya dikemas sama rata ke dalam 7 kotak. Berapa donat isi setiap kotak?",
+                options: ["36 donat", "38 donat", "42 donat", "40 donat"],
+                correct: 3,
+                step1: "<span class='clue-badge'>terjual / sisa (−)</span> → 320 − 40 = <strong>280 donat</strong>",
+                step2: "<span class='clue-badge-2'>dikemas sama rata (÷)</span> → 280 ÷ 7 = <strong>40 donat</strong>"
+            },
+            // 4 (B)
+            {
+                q: "Di kebun ada 14 baris pohon mangga. Masing-masing baris terdiri dari 15 pohon. Pohon tersebut dibagi sama banyak ke dalam 6 petak lahan. Berapa pohon tiap petak?",
+                options: ["30 pohon", "35 pohon", "40 pohon", "45 pohon"],
+                correct: 1,
+                step1: "<span class='clue-badge'>Masing-masing baris (×)</span> → 14 × 15 = <strong>210 pohon</strong>",
+                step2: "<span class='clue-badge-2'>dibagi sama banyak (÷)</span> → 210 ÷ 6 = <strong>35 pohon</strong>"
+            },
+            // 5 (A)
+            {
+                q: "Budi memiliki uang Rp8.500. Ia membeli penghapus seharga Rp1.750 dan penggaris seharga Rp2.250. Berapa sisa uang Budi?",
+                options: ["Rp4.500", "Rp4.250", "Rp4.750", "Rp5.000"],
+                correct: 0,
+                step1: "<span class='clue-badge'>total belanja (+)</span> → 1.750 + 2.250 = <strong>Rp4.000</strong>",
+                step2: "<span class='clue-badge-2'>sisa uang (−)</span> → 8.500 − 4.000 = <strong>Rp4.500</strong>"
+            },
+            // 6 (C)
+            {
+                q: "Ibu memanen 185 tomat di kebun depan dan 135 tomat di kebun belakang. Semua tomat dimasukkan sama rata ke dalam 8 keranjang. Berapa tomat tiap keranjang?",
+                options: ["35 tomat", "38 tomat", "40 tomat", "42 tomat"],
+                correct: 2,
+                step1: "<span class='clue-badge'>dan / digabung (+)</span> → 185 + 135 = <strong>320 tomat</strong>",
+                step2: "<span class='clue-badge-2'>dimasukkan sama rata (÷)</span> → 320 ÷ 8 = <strong>40 tomat</strong>"
+            },
+            // 7 (D)
+            {
+                q: "Sebuah toko mempunyai 4.800 buku tulis. Terjual 1.350 buku di pagi hari dan 950 buku di sore hari. Berapa sisa buku tulis sekarang?",
+                options: ["2.300 buku", "2.400 buku", "2.600 buku", "2.500 buku"],
+                correct: 3,
+                step1: "<span class='clue-badge'>total terjual (+)</span> → 1.350 + 950 = <strong>2.300 buku</strong>",
+                step2: "<span class='clue-badge-2'>sisa buku (−)</span> → 4.800 − 2.300 = <strong>2.500 buku</strong>"
+            },
+            // 8 (B)
+            {
+                q: "Pabrik membuat 6 kotak pensil. Setiap kotak berisi 135 pensil. Sebanyak 210 pensil sudah dikirim ke toko. Berapa sisa pensil di pabrik?",
+                options: ["580 pensil", "600 pensil", "610 pensil", "620 pensil"],
+                correct: 1,
+                step1: "<span class='clue-badge'>Setiap kotak berisi (×)</span> → 135 × 6 = <strong>810 pensil</strong>",
+                step2: "<span class='clue-badge-2'>dikirim / sisa (−)</span> → 810 − 210 = <strong>600 pensil</strong>"
+            },
+            // 9 (C)
+            {
+                q: "Sekolah menata 18 deret kursi. Setiap deret ada 12 kursi. Lalu ditambah lagi 34 kursi di bagian belakang. Berapa total kursi seluruhnya?",
+                options: ["240 kursi", "246 kursi", "250 kursi", "260 kursi"],
+                correct: 2,
+                step1: "<span class='clue-badge'>Setiap deret ada (×)</span> → 18 × 12 = <strong>216 kursi</strong>",
+                step2: "<span class='clue-badge-2'>ditambah lagi (+)</span> → 216 + 34 = <strong>250 kursi</strong>"
+            },
+            // 10 (A)
+            {
+                q: "Peternak memanen 3.250 telur hari Sabtu dan 2.950 telur hari Minggu. Sebanyak 1.800 telur telah dibeli pelanggan. Berapa sisa telur?",
+                options: ["4.400 telur", "4.200 telur", "4.500 telur", "4.600 telur"],
+                correct: 0,
+                step1: "<span class='clue-badge'>panen 2 hari (+)</span> → 3.250 + 2.950 = <strong>6.200 telur</strong>",
+                step2: "<span class='clue-badge-2'>dibeli / sisa (−)</span> → 6.200 − 1.800 = <strong>4.400 telur</strong>"
+            },
+            // 11 (D)
+            {
+                q: "Ayah membeli 4 karung pupuk. Masing-masing karung beratnya 112 kg. Jika 148 kg sudah dipakai, berapa sisa pupuk Ayah?",
+                options: ["280 kg", "290 kg", "295 kg", "300 kg"],
+                correct: 3,
+                step1: "<span class='clue-badge'>Masing-masing karung (×)</span> → 112 × 4 = <strong>448 kg</strong>",
+                step2: "<span class='clue-badge-2'>dipakai / sisa (−)</span> → 448 − 148 = <strong>300 kg</strong>"
+            },
+            // 12 (B)
+            {
+                q: "Panitia memiliki 412 bungkus snack. Sebanyak 52 bungkus dibagikan kepada panitia. Sisanya dibagi sama rata kepada 9 kelompok siswa. Berapa bungkus tiap kelompok?",
+                options: ["38 bungkus", "40 bungkus", "42 bungkus", "45 bungkus"],
+                correct: 1,
+                step1: "<span class='clue-badge'>dibagikan / sisa (−)</span> → 412 − 52 = <strong>360 bungkus</strong>",
+                step2: "<span class='clue-badge-2'>dibagi sama rata (÷)</span> → 360 ÷ 9 = <strong>40 bungkus</strong>"
+            },
+            // 13 (A)
+            {
+                q: "Rina memiliki 250 stiker. Ia mendapat hadiah 4 paket stiker. Setiap paket berisi 105 stiker. Berapa jumlah seluruh stiker Rina?",
+                options: ["670 stiker", "650 stiker", "680 stiker", "700 stiker"],
+                correct: 0,
+                step1: "<span class='clue-badge'>Setiap paket berisi (×)</span> → 105 × 4 = <strong>420 stiker</strong>",
+                step2: "<span class='clue-badge-2'>jumlah seluruh (+)</span> → 250 + 420 = <strong>670 stiker</strong>"
+            },
+            // 14 (C)
+            {
+                q: "Di aula terdapat 20 rak buku. Masing-masing rak berisi 18 buku. Buku tersebut akan dipindahkan sama banyak ke 6 lemari. Berapa buku tiap lemari?",
+                options: ["50 buku", "55 buku", "60 buku", "65 buku"],
+                correct: 2,
+                step1: "<span class='clue-badge'>Masing-masing rak (×)</span> → 20 × 18 = <strong>360 buku</strong>",
+                step2: "<span class='clue-badge-2'>dipindahkan sama banyak (÷)</span> → 360 ÷ 6 = <strong>60 buku</strong>"
+            },
+            // 15 (B)
+            {
+                q: "Desa Sukasari menerima 5.600 kg beras bantuan. Sebanyak 2.150 kg disalurkan ke dusun A. Lalu datang lagi 1.350 kg beras bantuan. Berapa beras yang ada sekarang?",
+                options: ["4.700 kg", "4.800 kg", "4.850 kg", "4.900 kg"],
+                correct: 1,
+                step1: "<span class='clue-badge'>disalurkan (−)</span> → 5.600 − 2.150 = <strong>3.450 kg</strong>",
+                step2: "<span class='clue-badge-2'>datang lagi (+)</span> → 3.450 + 1.350 = <strong>4.800 kg</strong>"
+            },
+            // 16 (D)
+            {
+                q: "Ibu membeli 145 permen rasa jeruk dan 130 permen rasa stroberi. Semua permen dibagi sama banyak kepada 5 anak. Berapa permen diterima tiap anak?",
+                options: ["50 permen", "52 permen", "54 permen", "55 permen"],
+                correct: 3,
+                step1: "<span class='clue-badge'>digabung (+)</span> → 145 + 130 = <strong>275 permen</strong>",
+                step2: "<span class='clue-badge-2'>dibagi sama banyak (÷)</span> → 275 ÷ 5 = <strong>55 permen</strong>"
+            },
+            // 17 (A)
+            {
+                q: "Sebuah taman menanam 16 baris mawar. Setiap baris ada 16 pot mawar. Jika 56 pot dipindahkan ke taman lain, berapa sisa pot mawar?",
+                options: ["200 pot", "210 pot", "220 pot", "256 pot"],
+                correct: 0,
+                step1: "<span class='clue-badge'>Setiap baris ada (×)</span> → 16 × 16 = <strong>256 pot</strong>",
+                step2: "<span class='clue-badge-2'>dipindahkan / sisa (−)</span> → 256 − 56 = <strong>200 pot</strong>"
+            },
+            // 18 (C)
+            {
+                q: "Terdapat 9.000 lembar kertas di koperasi. Pada hari Senin terjual 3.450 lembar dan hari Selasa terjual 2.750 lembar. Berapa sisa kertas?",
+                options: ["2.600 lembar", "2.700 lembar", "2.800 lembar", "2.900 lembar"],
+                correct: 2,
+                step1: "<span class='clue-badge'>total terjual (+)</span> → 3.450 + 2.750 = <strong>6.200 lembar</strong>",
+                step2: "<span class='clue-badge-2'>sisa kertas (−)</span> → 9.000 − 6.200 = <strong>2.800 lembar</strong>"
+            },
+            // 19 (D)
+            {
+                q: "Pak Tono memetik 350 buah apel. Sebanyak 38 buah apel busuk. Sisa apel dikemas sama rata ke dalam 6 dus. Berapa apel isi setiap dus?",
+                options: ["48 apel", "50 apel", "51 apel", "52 apel"],
+                correct: 3,
+                step1: "<span class='clue-badge'>busuk / sisa (−)</span> → 350 − 38 = <strong>312 apel</strong>",
+                step2: "<span class='clue-badge-2'>dikemas sama rata (÷)</span> → 312 ÷ 6 = <strong>52 apel</strong>"
+            },
+            // 20 (B)
+            {
+                q: "Ada 3 truk pengangkut kayu. Setiap truk membawa 215 batang kayu. Di tempat penyimpanan sudah ada 155 batang kayu. Berapa total kayu?",
+                options: ["780 batang", "800 batang", "810 batang", "820 batang"],
+                correct: 1,
+                step1: "<span class='clue-badge'>Setiap truk membawa (×)</span> → 215 × 3 = <strong>645 batang</strong>",
+                step2: "<span class='clue-badge-2'>total kayu (+)</span> → 645 + 155 = <strong>800 batang</strong>"
+            },
+            // 21 (A)
+            {
+                q: "Pedagang menata 12 rak jeruk. Masing-masing rak berisi 20 kg jeruk. Semua jeruk itu dibungkus sama banyak ke dalam 8 karung. Berapa kg isi tiap karung?",
+                options: ["30 kg", "25 kg", "35 kg", "40 kg"],
+                correct: 0,
+                step1: "<span class='clue-badge'>Masing-masing rak (×)</span> → 12 × 20 = <strong>240 kg</strong>",
+                step2: "<span class='clue-badge-2'>dibungkus sama banyak (÷)</span> → 240 ÷ 8 = <strong>30 kg</strong>"
+            },
+            // 22 (C)
+            {
+                q: "Toko mainan memiliki 1.950 kelereng merah dan 2.350 kelereng biru. Sebanyak 1.500 kelereng terjual. Berapa sisa kelereng di toko?",
+                options: ["2.600 kelereng", "2.700 kelereng", "2.800 kelereng", "2.900 kelereng"],
+                correct: 2,
+                step1: "<span class='clue-badge'>dan / digabung (+)</span> → 1.950 + 2.350 = <strong>4.300 kelereng</strong>",
+                step2: "<span class='clue-badge-2'>terjual / sisa (−)</span> → 4.300 − 1.500 = <strong>2.800 kelereng</strong>"
+            },
+            // 23 (D)
+            {
+                q: "Bu Sari membeli 7 kotak masker. Setiap kotak berisi 105 masker. Sebanyak 235 masker disumbangkan ke puskesmas. Berapa sisa masker Bu Sari?",
+                options: ["480 masker", "490 masker", "495 masker", "500 masker"],
+                correct: 3,
+                step1: "<span class='clue-badge'>Setiap kotak berisi (×)</span> → 105 × 7 = <strong>735 masker</strong>",
+                step2: "<span class='clue-badge-2'>disumbangkan / sisa (−)</span> → 735 − 235 = <strong>500 masker</strong>"
+            },
+            // 24 (B)
+            {
+                q: "Dalam kegiatan pramuka, 148 siswa kelas 4 dan 122 siswa kelas 5 berkumpul. Semua siswa dibagi sama rata menjadi 9 regu. Berapa siswa setiap regu?",
+                options: ["28 siswa", "30 siswa", "32 siswa", "35 siswa"],
+                correct: 1,
+                step1: "<span class='clue-badge'>berkumpul / digabung (+)</span> → 148 + 122 = <strong>270 siswa</strong>",
+                step2: "<span class='clue-badge-2'>dibagi sama rata (÷)</span> → 270 ÷ 9 = <strong>30 siswa</strong>"
+            },
+            // 25 (A)
+            {
+                q: "Jarak kota A ke kota B adalah 6.400 meter. Ayah sudah berkendara sejauh 3.850 meter, lalu beristirahat. Berapa meter sisa perjalanan yang harus ditempuh, jika jalan ditambah jalur memutar 450 meter?",
+                options: ["3.000 meter", "2.900 meter", "3.100 meter", "3.200 meter"],
+                correct: 0,
+                step1: "<span class='clue-badge'>sisa jarak (−)</span> → 6.400 − 3.850 = <strong>2.550 meter</strong>",
+                step2: "<span class='clue-badge-2'>ditambah jalur memutar (+)</span> → 2.550 + 450 = <strong>3.000 meter</strong>"
+            },
+            // 26 (C)
+            {
+                q: "Sebuah gedung memiliki 15 baris kursi. Masing-masing baris ada 14 kursi. Lalu ditambahkan 40 kursi lipat. Berapa jumlah seluruh kursi?",
+                options: ["230 kursi", "240 kursi", "250 kursi", "260 kursi"],
+                correct: 2,
+                step1: "<span class='clue-badge'>Masing-masing baris (×)</span> → 15 × 14 = <strong>210 kursi</strong>",
+                step2: "<span class='clue-badge-2'>ditambahkan (+)</span> → 210 + 40 = <strong>250 kursi</strong>"
+            },
+            // 27 (D)
+            {
+                q: "Peternak memiliki 296 butir telur. Sebanyak 26 butir pecah. Sisanya dimasukkan sama banyak ke dalam 6 nampan. Berapa telur isi tiap nampan?",
+                options: ["40 butir", "42 butir", "44 butir", "45 butir"],
+                correct: 3,
+                step1: "<span class='clue-badge'>pecah / sisa (−)</span> → 296 − 26 = <strong>270 butir</strong>",
+                step2: "<span class='clue-badge-2'>dimasukkan sama banyak (÷)</span> → 270 ÷ 6 = <strong>45 butir</strong>"
+            },
+            // 28 (B)
+            {
+                q: "Di gudang terdapat 7.200 botol sirup. Dikirim ke supermarket sebanyak 2.450 botol. Kemudian masuk lagi 1.750 botol baru. Berapa botol sirup sekarang?",
+                options: ["6.400 botol", "6.500 botol", "6.600 botol", "6.700 botol"],
+                correct: 1,
+                step1: "<span class='clue-badge'>dikirim (−)</span> → 7.200 − 2.450 = <strong>4.750 botol</strong>",
+                step2: "<span class='clue-badge-2'>masuk lagi (+)</span> → 4.750 + 1.750 = <strong>6.500 botol</strong>"
+            },
+            // 29 (A)
+            {
+                q: "Ibu membeli 4 bungkus biskuit besar. Setiap bungkus berisi 128 keping biskuit. Semua biskuit dibagi sama banyak ke dalam 8 toples. Berapa keping tiap toples?",
+                options: ["64 keping", "60 keping", "62 keping", "66 keping"],
+                correct: 0,
+                step1: "<span class='clue-badge'>Setiap bungkus berisi (×)</span> → 128 × 4 = <strong>512 keping</strong>",
+                step2: "<span class='clue-badge-2'>dibagi sama banyak (÷)</span> → 512 ÷ 8 = <strong>64 keping</strong>"
+            },
+            // 30 (C)
+            {
+                q: "Sebuah toko menyiapkan 25 dus kue. Masing-masing dus berisi 16 kue. Jika 125 kue terjual pada pagi hari, berapa sisa kue yang belum terjual?",
+                options: ["255 kue", "265 kue", "275 kue", "285 kue"],
+                correct: 2,
+                step1: "<span class='clue-badge'>Masing-masing dus (×)</span> → 25 × 16 = <strong>400 kue</strong>",
+                step2: "<span class='clue-badge-2'>terjual / sisa (−)</span> → 400 − 125 = <strong>275 kue</strong>"
+            }
+        ];
+
+        // --- Konfigurasi localStorage ---
+        const STORAGE_KEY = "quiz_soal_cerita_2langkah_kls4_v1";
+        let state = {
+            currentIndex: 0,
+            answers: {}
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        state.currentIndex = typeof parsed.currentIndex === 'number' ? parsed.currentIndex : 0;
+                        state.answers = parsed.answers || {};
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    currentIndex: state.currentIndex,
+                    answers: state.answers,
+                    updatedAt: Date.now()
+                }));
+            } catch (e) {}
+        }
+
+        const letters = ["A", "B", "C", "D"];
+
+        function renderQuestion() {
+            const idx = state.currentIndex;
+            const q = questions[idx];
+            const userChoice = state.answers[idx];
+            const hasAnswered = userChoice !== undefined;
+
+            document.getElementById('q-number-badge').textContent = `Soal ${idx + 1}`;
+            document.getElementById('q-text').textContent = q.q;
+
+            const statusLabel = document.getElementById('q-status-label');
+            if (!hasAnswered) {
+                statusLabel.textContent = "Belum dijawab";
+                statusLabel.className = "text-xs sm:text-sm font-bold text-slate-400";
+            } else if (userChoice === q.correct) {
+                statusLabel.textContent = "✅ Jawaban Benar";
+                statusLabel.className = "text-xs sm:text-sm font-bold text-emerald-600";
+            } else {
+                statusLabel.textContent = "❌ Jawaban Salah";
+                statusLabel.className = "text-xs sm:text-sm font-bold text-rose-600";
+            }
+
+            // Pilihan ganda
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = q.options.map((opt, i) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                let badgeClass = "bg-white text-slate-700 border-slate-300";
+                let icon = "";
+
+                if (hasAnswered) {
+                    if (i === q.correct) {
+                        btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500";
+                        badgeClass = "bg-emerald-500 text-white border-emerald-500";
+                        icon = "✅";
+                    } else if (i === userChoice && i !== q.correct) {
+                        btnClass = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
+                        badgeClass = "bg-rose-500 text-white border-rose-500";
+                        icon = "❌";
+                    } else {
+                        btnClass = "border-slate-200 bg-white text-slate-400 opacity-75";
+                        badgeClass = "bg-slate-100 text-slate-400 border-slate-200";
+                    }
+                }
+
+                return `
+                    <button
+                        onclick="selectAnswer(${i})"
+                        class="w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between gap-3 ${btnClass}"
+                    >
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-9 h-9 rounded-lg border-2 font-extrabold flex items-center justify-center shrink-0 text-sm sm:text-base ${badgeClass}">
+                                ${letters[i]}
+                            </span>
+                            <span class="font-semibold text-base sm:text-lg">${opt}</span>
+                        </div>
+                        <span class="text-xl shrink-0">${icon}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Kotak umpan balik langsung
+            const fbBox = document.getElementById('feedback-box');
+            if (hasAnswered) {
+                const isCorrect = userChoice === q.correct;
+                fbBox.classList.remove('hidden');
+                fbBox.className = isCorrect
+                    ? "mt-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-sm sm:text-base space-y-2 fade-in"
+                    : "mt-6 p-4 sm:p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-sm sm:text-base space-y-2 fade-in";
+
+                const fbTitle = document.getElementById('feedback-title');
+                fbTitle.textContent = isCorrect
+                    ? "🎉 Benar! Jawabanmu tepat."
+                    : `❌ Kurang tepat. Jawaban yang benar: ${letters[q.correct]} (${q.options[q.correct]}).`;
+                fbTitle.className = isCorrect
+                    ? "font-extrabold text-base sm:text-lg text-emerald-800"
+                    : "font-extrabold text-base sm:text-lg text-rose-800";
+
+                document.getElementById('feedback-steps').innerHTML = `
+                    <div><strong>Langkah 1:</strong> ${q.step1}</div>
+                    <div><strong>Langkah 2:</strong> ${q.step2}</div>
+                `;
+            } else {
+                fbBox.classList.add('hidden');
+            }
+
+            document.getElementById('btn-prev').disabled = idx === 0;
+            document.getElementById('btn-next').disabled = idx === questions.length - 1;
+
+            updateNavAndStats();
+        }
+
+        function selectAnswer(optIdx) {
+            state.answers[state.currentIndex] = optIdx;
+            saveState();
+            renderQuestion();
+        }
+
+        function navigateQuestion(delta) {
+            const target = state.currentIndex + delta;
+            if (target >= 0 && target < questions.length) {
+                state.currentIndex = target;
+                saveState();
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            state.currentIndex = idx;
+            saveState();
+            renderQuestion();
+        }
+
+        function jumpToUnanswered() {
+            const idx = questions.findIndex((_, i) => state.answers[i] === undefined);
+            if (idx !== -1) jumpToQuestion(idx);
+        }
+
+        function updateNavAndStats() {
+            let correct = 0;
+            let wrong = 0;
+
+            const navGrid = document.getElementById('nav-grid');
+            navGrid.innerHTML = questions.map((q, i) => {
+                const ans = state.answers[i];
+                const isActive = i === state.currentIndex;
+                let style = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+
+                if (ans !== undefined) {
+                    if (ans === q.correct) {
+                        correct++;
+                        style = "bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600";
+                    } else {
+                        wrong++;
+                        style = "bg-rose-500 text-white border-rose-600 hover:bg-rose-600";
+                    }
+                } else if (isActive) {
+                    style = "bg-indigo-100 text-indigo-900 border-indigo-300";
+                }
+
+                const ring = isActive ? "ring-2 ring-offset-2 ring-indigo-600 font-extrabold" : "font-bold";
+                return `
+                    <button
+                        onclick="jumpToQuestion(${i})"
+                        class="h-10 rounded-xl border text-sm transition-all flex items-center justify-center ${style} ${ring}"
+                    >
+                        ${i + 1}
+                    </button>
+                `;
+            }).join('');
+
+            const answered = correct + wrong;
+            const empty = questions.length - answered;
+
+            document.getElementById('header-score').textContent = `Skor: ${correct} / ${questions.length}`;
+            document.getElementById('answered-count').textContent = `${answered} / ${questions.length} Terjawab`;
+            document.getElementById('count-correct').textContent = correct;
+            document.getElementById('count-wrong').textContent = wrong;
+            document.getElementById('count-empty').textContent = empty;
+
+            document.getElementById('bar-correct').style.width = `${(correct / questions.length) * 100}%`;
+            document.getElementById('bar-wrong').style.width = `${(wrong / questions.length) * 100}%`;
+            document.getElementById('btn-jump').classList.toggle('hidden', answered === questions.length);
+        }
+
+        function openSummaryModal() {
+            let correct = 0, wrong = 0;
+            questions.forEach((q, i) => {
+                if (state.answers[i] !== undefined) {
+                    if (state.answers[i] === q.correct) correct++;
+                    else wrong++;
+                }
+            });
+            const empty = questions.length - correct - wrong;
+            const grade = Math.round((correct / questions.length) * 100);
+
+            document.getElementById('sum-correct').textContent = correct;
+            document.getElementById('sum-wrong').textContent = wrong;
+            document.getElementById('sum-empty').textContent = empty;
+            document.getElementById('sum-grade').textContent = grade;
+            document.getElementById('summary-emoji').textContent = grade >= 80 ? "🏆" : grade >= 60 ? "👍" : "💪";
+            document.getElementById('sum-msg').textContent =
+                grade >= 90 ? "Luar biasa! Kamu sangat teliti memahami 2 langkah soal cerita." :
+                grade >= 75 ? "Bagus sekali! Terus pertahankan ketelitianmu." :
+                grade >= 60 ? "Cukup baik! Periksa kembali langkah hitung pada soal yang salah." :
+                "Tetap semangat! Pelajari kembali clue Langkah 1 dan Langkah 2 di pembahasan.";
+
+            document.getElementById('summary-modal').classList.remove('hidden');
+        }
+
+        function closeSummaryModal() {
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            state = { currentIndex: 0, answers: {} };
+            saveState();
+            closeResetModal();
+            renderQuestion();
+        }
+
+        window.onload = function () {
+            loadState();
+            renderQuestion();
+            window.addEventListener('beforeunload', saveState);
+        };
+    </script>
+</body>
+</html>
